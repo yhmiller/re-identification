@@ -4,6 +4,15 @@ Thesis-side companion to the [README](README.md). The README covers what the
 code is and how to run it; this file covers how the outputs map onto the thesis,
 and the decisions already settled so they are not re-litigated.
 
+**Current writing and submission status (12 December 2026):** the detailed,
+ordered queue is in [`TODO.md`](TODO.md). The Round 3 nursing leak correction is
+implemented; the supervisor ruling and ethics values needed before a single
+corrected resend are still outstanding. The local `main` and
+`v-submission-r3` tag are at `0dd6455`. The final Conclusion and Abstract are
+not written, and Methods and Results remain over their word bands. The critical
+sources have been read; the literature search remains a scoping search because
+the database protocol has not been completed.
+
 Prince Bortey Miller | 22388461 | Supervision Code 289
 Supervisor: Dr. Eric Opoku Osei | KNUST, 2026
 
@@ -169,10 +178,9 @@ Do not re-open these without a reason.
 
 ## Status
 
-**The queue is kept in a local `TODO.md`, not published.** It carries what is next, what blocks submission, and
-the state of every chapter, each claim verified against the files rather than
-carried forward. This section records only what is settled, so the two documents
-cannot disagree about what is left.
+**The queue is kept in a local `TODO.md`, not published.** It is the authority
+for current blockers and next steps. The checklist below records settled
+implementation work; it is not a current chapter-status report.
 
 - [x] Both Ghanaian corpora consolidated, no PII anywhere in the pipeline
 - [x] Public replication corpus wired in and labelled as such
@@ -190,23 +198,17 @@ cannot disagree about what is left.
       attributions corrected. The contribution claim strengthened rather than
       moved
 - [x] Introduction, Methods, Results and Discussion drafted
-- [x] Pipeline extended to nine stages, notebooks 04 to 12, verified
-      deterministic by SHA-256 snapshot
-- [x] 480 tests across 10 files, covering every analysis module and every number
-      quoted in the manuscript. The suite is held locally, not published
-- [x] Testbed feedback answered: 66 of 84 register actions done, each open one
-      recorded with its reason and owner
+- [x] Pipeline extended through eleven stages, notebooks 04 to 14
+- [x] Local test suite covers analysis modules and manuscript claims; the
+      current recorded count and result are in `TODO.md`
+- [x] Testbed feedback adjudicated and tracked in the local fix register; current
+      resend blockers and unresolved decisions are listed in `TODO.md`
 - [x] Round 2 Methods and Results sent to the supervisor on 15 September 2026.
       Tag `v-submission-r2` marks the commit the reported results correspond to
 
-**Where it stands: awaiting the supervisor's verification of Round 2.** Manuscript
-drafting does not open until that passes. Everything still open is in the local
-queue: corrections to the sent files ahead of a single resend, the ethics reference
-still a placeholder, 17 open register items, two word counts out of band, three
-unwritten chapters, and the database searches in `docs/literature/protocol.md` not
-yet run.
-
-Full plan: `docs/NewDirection/writing-plan.md`, kept local rather than published.
+The Round 2 submission record and its checklist counts above are historical.
+Current submission status and local-only next steps are maintained in
+`TODO.md`.
 
 ---
 

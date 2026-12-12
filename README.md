@@ -139,7 +139,8 @@ cd re-identification
 
 ## Run order
 
-`./run.sh` runs the five stages and rebuilds every figure. To run a stage on
+`./run.sh` runs eleven analysis stages, then rebuilds the comparison, figures
+and tables. To run a stage on
 its own, which is what the writing process actually needs, call it directly.
 The corpus builders are separate because they read `data/` and only need
 re-running when the source workbooks change.
@@ -153,6 +154,12 @@ ml_env/bin/python notebooks/05_derived_feature_experiments.py  # Phase 3
 ml_env/bin/python notebooks/06_linkage_attack.py               # Phase 4
 ml_env/bin/python notebooks/07_risk_utility_frontier.py        # Phase 5
 ml_env/bin/python notebooks/08_confirmatory_tests.py           # confirmatory tests
+ml_env/bin/python notebooks/09_interpretability.py             # SHAP importance
+ml_env/bin/python notebooks/10_error_and_curves.py             # errors, curves, cost
+ml_env/bin/python notebooks/11_gate_remediation.py              # four arms, suppression
+ml_env/bin/python notebooks/12_robustness.py                   # sensitivity checks
+ml_env/bin/python notebooks/13_closeout.py                     # closeout analyses
+ml_env/bin/python notebooks/14_outcome_leak_diagnostic.py      # outcome-position audit
 ml_env/bin/python figures.py                                   # figures
 ```
 
@@ -176,7 +183,7 @@ re-identification/
 ├── risk_utility.py              release configs, cross-validated utility
 ├── stats_validation.py          subsampling, paired folds, dependence correction
 ├── figures.py                   every figure, the algorithm box, Table 1
-├── run_all.py  run.sh           one-command runner over the nine stages
+├── run_all.py  run.sh           one-command runner over eleven stages
 │
 ├── notebooks/                   orchestration only, no logic
 │   ├── 04_disclosure_risk.py            Phases 1 and 2, baseline risk
@@ -187,7 +194,9 @@ re-identification/
 │   ├── 09_interpretability.py           SHAP importance under each arm
 │   ├── 10_error_and_curves.py           curves, fold scores, errors, cost
 │   ├── 11_gate_remediation.py           four arms, suppression, dominance
-│   └── 12_robustness.py                 seed, threshold and QI sensitivity
+│   ├── 12_robustness.py                 seed, threshold and QI sensitivity
+│   ├── 13_closeout.py                   closeout analyses
+│   └── 14_outcome_leak_diagnostic.py    outcome leak sensitivity
 │
 ├── scripts/      gitignored. Workbook consolidation and writing tools, held
 │               with the restricted data they parse
