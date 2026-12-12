@@ -8,7 +8,8 @@ and the decisions already settled so they are not re-litigated.
 ordered queue is in [`TODO.md`](TODO.md). The Round 3 nursing leak correction is
 implemented; the supervisor ruling and ethics values needed before a single
 corrected resend are still outstanding. `v-submission-r3` is at `0dd6455`; the
-current local `main` is `ec0dd3e`, a documentation-only commit after the tag.
+current local `main` is ahead of that submission tag only by documentation
+updates.
 The final Conclusion and Abstract are
 not written, and Methods and Results remain over their word bands. The critical
 sources have been read; the literature search remains a scoping search because
