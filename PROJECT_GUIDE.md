@@ -200,7 +200,7 @@ implementation work; it is not a current chapter-status report.
       attributions corrected. The contribution claim strengthened rather than
       moved
 - [x] Introduction, Methods, Results and Discussion drafted
-- [x] Pipeline extended through eleven stages, notebooks 04 to 14
+- [x] Pipeline extended through twelve stages, notebooks 04 to 15
 - [x] Local test suite covers analysis modules and manuscript claims; the
       current recorded count and result are in `TODO.md`
 - [x] Testbed feedback adjudicated and tracked in the local fix register; current

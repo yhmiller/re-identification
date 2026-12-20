@@ -194,3 +194,91 @@ def paired_fold_difference(scores_a, scores_b, n_splits=5):
     out["cohens_d"] = cohens_d_paired(b, a)
     out["cohens_d_magnitude"] = cohens_d_label(out["cohens_d"])
     return out
+
+
+EQUIVALENCE_ALPHA = 0.05
+
+
+def equivalence_test(differences, bound, n_splits=5):
+    """Two one-sided tests for equivalence on paired cross-validation folds.
+
+    A non-significant difference is not evidence of no difference. It is
+    consistent with no difference and with a difference the design could not
+    detect. Separating the two needs a bound, `bound`, that says how large a
+    difference would still count as practically the same. The bound is a
+    judgement about the application and never a property of the data.
+
+    The interval is 90%, which is the interval that matches two one-sided
+    tests at 5% each. It is built on the dependence-corrected standard error
+    of `paired_fold_difference`, because the same overlapping training sets
+    understate the variance here for the same reason.
+
+    The verdict reads off that interval.
+
+        equivalent      The whole interval lies inside the bound. Any
+                        difference compatible with the data is too small
+                        to matter.
+        not equivalent  The whole interval lies outside the bound on one
+                        side. A difference that matters is established.
+        inconclusive    The interval crosses a bound. The design cannot
+                        separate the two, which is a statement about power,
+                        not about the arms.
+
+    `tost_p` is the larger of the two one-sided p values, so it is below 5%
+    exactly when the verdict is equivalent.
+    """
+    if bound <= 0:
+        raise ValueError("an equivalence bound must be positive")
+
+    d = np.asarray(differences, dtype=float)
+    J = len(d)
+    if J < 2:
+        raise ValueError("equivalence testing needs at least two folds")
+
+    mean_d = float(d.mean())
+    test_fraction = 1.0 / n_splits
+    correction = 1.0 / J + test_fraction / (1.0 - test_fraction)
+    se = float(np.sqrt(correction * d.var(ddof=1)))
+    df = J - 1
+
+    half = _stats.t.ppf(1 - EQUIVALENCE_ALPHA, df=df) * se
+    ci_low, ci_high = mean_d - half, mean_d + half
+
+    p_lower = float(_stats.t.sf((mean_d + bound) / se, df=df))
+    p_upper = float(_stats.t.cdf((mean_d - bound) / se, df=df))
+
+    if ci_low > -bound and ci_high < bound:
+        verdict = "equivalent"
+    elif ci_low > bound or ci_high < -bound:
+        verdict = "not equivalent"
+    else:
+        verdict = "inconclusive"
+
+    return {
+        "n_folds": J,
+        "mean_difference": mean_d,
+        "bound": float(bound),
+        "corrected_se": se,
+        "ci_low": ci_low,
+        "ci_high": ci_high,
+        "p_lower": p_lower,
+        "p_upper": p_upper,
+        "tost_p": max(p_lower, p_upper),
+        "verdict": verdict,
+    }
+
+
+def equivalence_bound_required(differences, n_splits=5):
+    """The smallest bound at which these differences would read as equivalent.
+
+    Reported beside every verdict so that a reader who rejects the chosen
+    bound can still use the result. It is a rearrangement of the interval,
+    not a second analysis, and it is never a bound the study proposes.
+    """
+    d = np.asarray(differences, dtype=float)
+    J = len(d)
+    test_fraction = 1.0 / n_splits
+    correction = 1.0 / J + test_fraction / (1.0 - test_fraction)
+    se = float(np.sqrt(correction * d.var(ddof=1)))
+    half = _stats.t.ppf(1 - EQUIVALENCE_ALPHA, df=J - 1) * se
+    return abs(float(d.mean())) + half

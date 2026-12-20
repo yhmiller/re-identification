@@ -139,7 +139,7 @@ cd re-identification
 
 ## Run order
 
-`./run.sh` runs eleven analysis stages, then rebuilds the comparison, figures
+`./run.sh` runs twelve analysis stages, then rebuilds the comparison, figures
 and tables. To run a stage on
 its own, which is what the writing process actually needs, call it directly.
 The corpus builders are separate because they read `data/` and only need
@@ -183,7 +183,7 @@ re-identification/
 ├── risk_utility.py              release configs, cross-validated utility
 ├── stats_validation.py          subsampling, paired folds, dependence correction
 ├── figures.py                   every figure, the algorithm box, Table 1
-├── run_all.py  run.sh           one-command runner over eleven stages
+├── run_all.py  run.sh           one-command runner over twelve stages
 │
 ├── notebooks/                   orchestration only, no logic
 │   ├── 04_disclosure_risk.py            Phases 1 and 2, baseline risk
