@@ -88,7 +88,7 @@ def markdown_table(frame):
         "",
         "*Note.* Differences are the treatment arm minus the baseline arm in AUC-PR,",
         "averaged over 25 folds, and use the dependence-corrected standard error of",
-        "Methods M14. The interval is 90%, because that is the interval matching two",
+        "Methods M16. The interval is 90%, because that is the interval matching two",
         "one-sided tests at 5%. It is narrower than the 95% intervals Results",
         "reports, so an interval here that excludes zero is not a new claim of",
         "significance. The candidate bounds are a grid for reading the table, not a",
