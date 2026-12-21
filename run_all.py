@@ -30,6 +30,7 @@ STAGES = [
     ("12_robustness.py", "Seed, threshold and quasi-identifier sensitivity"),
     ("13_closeout.py", "Ten seeds, fold drop, three positions, per-arm attack and errors"),
     ("14_outcome_leak_diagnostic.py", "Outcome-position audit and the leak sensitivity analysis"),
+    ("15_equivalence_tests.py", "Equivalence verdicts on the paired utility differences"),
 ]
 
 RULE = "=" * 78

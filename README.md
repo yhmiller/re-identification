@@ -139,7 +139,7 @@ cd re-identification
 
 ## Run order
 
-`./run.sh` runs eleven analysis stages, then rebuilds the comparison, figures
+`./run.sh` runs twelve analysis stages, then rebuilds the comparison, figures
 and tables. To run a stage on
 its own, which is what the writing process actually needs, call it directly.
 The corpus builders are separate because they read `data/` and only need
@@ -183,7 +183,7 @@ re-identification/
 ├── risk_utility.py              release configs, cross-validated utility
 ├── stats_validation.py          subsampling, paired folds, dependence correction
 ├── figures.py                   every figure, the algorithm box, Table 1
-├── run_all.py  run.sh           one-command runner over eleven stages
+├── run_all.py  run.sh           one-command runner over twelve stages
 │
 ├── notebooks/                   orchestration only, no logic
 │   ├── 04_disclosure_risk.py            Phases 1 and 2, baseline risk
@@ -203,7 +203,7 @@ re-identification/
 │
 ├── docs/         gitignored. The written thesis: manuscript, literature
 │               review, topic document, and the record of every measurement
-├── tests/        gitignored. The suite that checks every reported number
+├── tests/        the suite that checks every reported number
 │
 ├── data/         gitignored. Raw workbooks and the built corpora
 ├── local/        gitignored. The HMAC salt
@@ -212,7 +212,7 @@ re-identification/
 └── ml_env/       gitignored. Python 3.11 virtualenv
 ```
 
-Eight directories are gitignored and must be carried by hand when the repository
+Seven directories are gitignored and must be carried by hand when the repository
 is cloned somewhere new. `results/` regenerates from one command and `ml_env/`
 rebuilds from `requirements.txt`, but `data/` and `local/` cannot be
 reconstructed and are the only irreplaceable things here. `local/.nursing_salt`
@@ -221,11 +221,15 @@ makes every nursing result unrepeatable.
 
 **What a clone of this repository can and cannot do.** It carries the analysis
 modules, the numbered notebooks, the figure code and the runner, which is the
-whole of the method under test. It does not carry the written thesis, the test
-suite or the workbook consolidation scripts. The suite reads `docs/manuscript/`
-and `results/` and so could not run from a clone in any case; the consolidation
-scripts parse the specific institutional workbook layouts and do nothing without
-the restricted data. Both are available on request.
+whole of the method under test. It carries the test suite. 203 of its 593 tests
+run from a clone alone and all 203 pass, covering the de-identification
+operation, the risk measures, the attack models and the statistics. The other
+390 read `docs/manuscript/` or `results/` and skip when those are absent, so a
+clone reports no failures. Building `results/` with `./run.sh` does not by
+itself make them all live, because many also read the manuscript, which is not
+published here. It does not carry the written thesis or the workbook
+consolidation scripts, which parse the specific institutional workbook layouts
+and do nothing without the restricted data. Both are available on request.
 
 ---
 
